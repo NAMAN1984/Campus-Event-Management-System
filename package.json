@@ -1,0 +1,8 @@
+{
+  "name": "campus-event-management-system",
+  "version": "1.0.0",
+  "description": "Campus event listing and student registration prototype",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
