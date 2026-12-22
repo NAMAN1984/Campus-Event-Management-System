@@ -1,4 +1,5 @@
 const express = require("express");
+const { randomUUID } = require("crypto");
 const fs = require("fs");
 const path = require("path");
 
@@ -54,7 +55,7 @@ app.post("/api/events", (req, res, next) => {
 
     const events = readEvents();
     const event = {
-      id: "EV" + Date.now(),
+      id: randomUUID(),
       title,
       date,
       venue,
