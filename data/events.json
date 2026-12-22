@@ -1,0 +1,20 @@
+[
+  {
+    "id": "EV1001",
+    "title": "CodeSprint",
+    "date": "2027-02-18",
+    "venue": "Computer Science Block",
+    "description": "A team-based coding challenge for students.",
+    "capacity": 80,
+    "registrations": []
+  },
+  {
+    "id": "EV1002",
+    "title": "Tech Talks",
+    "date": "2027-03-05",
+    "venue": "Auditorium",
+    "description": "Talks on emerging technologies.",
+    "capacity": 150,
+    "registrations": []
+  }
+]
