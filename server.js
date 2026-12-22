@@ -2,6 +2,7 @@ const express = require("express");
 const { randomUUID } = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { validateEventInput, validateRegistrationInput } = require("./lib/validation");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,10 +28,6 @@ function saveEvents(events) {
   fs.renameSync(temporaryFile, DATA);
 }
 
-function cleanText(value, maxLength) {
-  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
-}
-
 app.get("/api/events", (req, res, next) => {
   try {
     res.json(readEvents());
@@ -41,17 +38,11 @@ app.get("/api/events", (req, res, next) => {
 
 app.post("/api/events", (req, res, next) => {
   try {
-    const title = cleanText(req.body.title, 100);
-    const date = cleanText(req.body.date, 10);
-    const venue = cleanText(req.body.venue, 120);
-    const description = cleanText(req.body.description, 500);
-    const capacity = Number(req.body.capacity ?? 100);
-
-    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        Number.isNaN(Date.parse(date)) || !venue ||
-        !Number.isInteger(capacity) || capacity < 1 || capacity > 10000) {
-      return res.status(400).json({ error: "Enter a title, valid date, venue and capacity (1-10000)." });
+    const validation = validateEventInput(req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.error });
     }
+    const { title, date, venue, description, capacity } = validation.value;
 
     const events = readEvents();
     const event = {
@@ -73,11 +64,11 @@ app.post("/api/events", (req, res, next) => {
 
 app.post("/api/events/:id/register", (req, res, next) => {
   try {
-    const name = cleanText(req.body.name, 80);
-    const email = cleanText(req.body.email, 120).toLowerCase();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      return res.status(400).json({ error: "Name and valid email are required." });
+    const validation = validateRegistrationInput(req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.error });
     }
+    const { name, email } = validation.value;
 
     const events = readEvents();
     const event = events.find(item => item.id === req.params.id);
