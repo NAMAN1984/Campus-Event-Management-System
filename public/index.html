@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | Events</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><p class="brand">CampusConnect</p><p>Discover · Participate · Build</p>
+    <h1>Make your next <em>moment count.</em></h1>
+    <span>Find workshops, competitions and campus experiences.</span>
+  </header>
+  <main>
+    <div class="heading"><div><small>WHAT'S HAPPENING</small><h2>Upcoming events</h2></div><span id="count"></span></div>
+    <section id="events" class="grid" aria-live="polite"></section>
+  </main>
+  <dialog id="registration">
+    <form id="form">
+      <button type="button" id="close" class="close">×</button>
+      <h2 id="event-title">Register</h2>
+      <input name="name" placeholder="Full name" required maxlength="80">
+      <input name="email" type="email" placeholder="Email address" required maxlength="120">
+      <button class="primary">Confirm registration</button>
+      <p id="message"></p>
+    </form>
+  </dialog>
+  <footer>CampusConnect · Student project prototype</footer>
+  <script src="app.js"></script>
+</body>
+</html>
