@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Campus Event Management API",
+    "description": "Local request collection for the Campus Event Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "eventId", "value": "replace-with-event-id" }
+  ],
+  "item": [
+    {
+      "name": "List events",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "Create event",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tech Fest\",\n  \"date\": \"2027-03-15\",\n  \"venue\": \"Main Auditorium\",\n  \"description\": \"A student technology event\",\n  \"capacity\": 100\n}"
+        },
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "Register for event",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarav\",\n  \"email\": \"aarav@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/events/{{eventId}}/register"
+      }
+    },
+    {
+      "name": "Delete event",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/events/{{eventId}}"
+      }
+    }
+  ]
+}
