@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse campus workshops, competitions and student events.">
   <title>CampusConnect | Events</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,17 +13,20 @@
     <span>Find workshops, competitions and campus experiences.</span>
   </header>
   <main>
-    <div class="heading"><div><small>WHAT'S HAPPENING</small><h2>Upcoming events</h2></div><span id="count"></span></div>
+    <div class="heading"><div><small>WHAT'S HAPPENING</small><h2>Upcoming events</h2></div><span id="count" aria-live="polite"></span></div>
+    <label class="search-label" for="event-search">Search events</label>
+    <input id="event-search" type="search" placeholder="Search by event, venue or description" autocomplete="off">
+    <p id="empty-state" hidden>No events match your search.</p>
     <section id="events" class="grid" aria-live="polite"></section>
   </main>
-  <dialog id="registration">
+  <dialog id="registration" aria-labelledby="event-title">
     <form id="form">
-      <button type="button" id="close" class="close">×</button>
+      <button type="button" id="close" class="close" aria-label="Close registration">×</button>
       <h2 id="event-title">Register</h2>
-      <input name="name" placeholder="Full name" required maxlength="80">
-      <input name="email" type="email" placeholder="Email address" required maxlength="120">
+      <input name="name" placeholder="Full name" required maxlength="80" autocomplete="name">
+      <input name="email" type="email" placeholder="Email address" required maxlength="120" autocomplete="email">
       <button class="primary">Confirm registration</button>
-      <p id="message"></p>
+      <p id="message" role="status"></p>
     </form>
   </dialog>
   <footer>CampusConnect · Student project prototype</footer>
